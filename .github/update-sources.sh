@@ -30,10 +30,17 @@ pinned() {
 }
 
 gpg --quiet --dearmor --output "$work/key.gpg" keys/claude-desktop.asc
-curl -fsSL --proto '=https' "$base/dists/stable/InRelease" -o "$work/InRelease"
-gpgv --quiet --keyring "$work/key.gpg" --output "$work/Release" "$work/InRelease"
+# Prefer the inline-signed InRelease; fall back to Release + detached
+# Release.gpg as apt does (the repo has served only the latter since 2026-12).
+if curl -fsSL --proto '=https' "$base/dists/stable/InRelease" -o "$work/InRelease" 2>/dev/null; then
+  gpgv --quiet --keyring "$work/key.gpg" --output "$work/Release" "$work/InRelease"
+else
+  curl -fsSL --proto '=https' "$base/dists/stable/Release" -o "$work/Release" || die "could not download Release"
+  curl -fsSL --proto '=https' "$base/dists/stable/Release.gpg" -o "$work/Release.gpg" || die "could not download Release.gpg"
+  gpgv --quiet --keyring "$work/key.gpg" "$work/Release.gpg" "$work/Release" || die "Release signature does not verify"
+fi
 
-# gpgv only checks the signature. A replayed old InRelease still verifies, so
+# gpgv only checks the signature. A replayed old Release still verifies, so
 # enforce Valid-Until as apt does.
 valid_until=$(sed -n 's/^Valid-Until: //p' "$work/Release")
 [[ -n "$valid_until" ]] || die "Release has no Valid-Until field"
