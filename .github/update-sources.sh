@@ -31,10 +31,17 @@ pinned() {
 
 gpg --quiet --dearmor --output "$work/key.gpg" keys/claude-desktop.asc
 # Prefer the inline-signed InRelease; fall back to Release + detached
-# Release.gpg as apt does (the repo has served only the latter since 2026-12).
-if curl -fsSL --proto '=https' "$base/dists/stable/InRelease" -o "$work/InRelease" 2>/dev/null; then
-  gpgv --quiet --keyring "$work/key.gpg" --output "$work/Release" "$work/InRelease"
+# Release.gpg when InRelease is missing or does not verify. The repo served
+# only the latter for most of 2026-12, and on 2026-12-18 brought InRelease back
+# with a malformed signature (binary-mode over Release minus its final newline,
+# not a cleartext signature). Release.gpg is checked against the same pinned
+# key, so the fallback is no weaker.
+if curl -fsSL --proto '=https' "$base/dists/stable/InRelease" -o "$work/InRelease" 2>/dev/null &&
+  gpgv --quiet --keyring "$work/key.gpg" --output "$work/Release" "$work/InRelease" 2>/dev/null; then
+  :
 else
+  echo "update-sources: InRelease missing or unverifiable; using Release + Release.gpg" >&2
+  rm -f "$work/Release"
   curl -fsSL --proto '=https' "$base/dists/stable/Release" -o "$work/Release" || die "could not download Release"
   curl -fsSL --proto '=https' "$base/dists/stable/Release.gpg" -o "$work/Release.gpg" || die "could not download Release.gpg"
   gpgv --quiet --keyring "$work/key.gpg" "$work/Release.gpg" "$work/Release" || die "Release signature does not verify"
