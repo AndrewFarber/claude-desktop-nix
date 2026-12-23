@@ -1,22 +1,22 @@
 {
   "x86_64-linux": {
-    "version": "19.39161.7",
-    "url": "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_19.39161.7_amd64.deb",
-    "sha256": "e16e367db914e2976f631c686d8faeb0572fc1f78382d10f33526883730c6dba",
+    "version": "19.56994.1",
+    "url": "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_19.56994.1_amd64.deb",
+    "sha256": "6e21df9869669ed53585bf2c6d16e8b8d8f07a5eb26d259f2bd3b2490fe887b0",
     "cli": {
-      "version": "2.1.354",
-      "url": "https://downloads.claude.ai/claude-code-releases/rc/953b9dcc1f3e9f855ae1ace54305cac95e733823/2.1.354/linux-x64/claude.zst",
-      "sha256": "0c55b4b22dc71e21a9083c3850a413c9659d820ef7fd56dd3faaacd463317b3b"
+      "version": "2.1.355",
+      "url": "https://downloads.claude.ai/claude-code-releases/2.1.355/linux-x64/claude.zst",
+      "sha256": "e0e4c62c5d9c9ae6b8c66104ab3dedca89d8b702fddd21a219a44e4a57a18426"
     }
   },
   "aarch64-linux": {
-    "version": "19.39161.7",
-    "url": "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_19.39161.7_arm64.deb",
-    "sha256": "6bc863db5da0664feb3811e27d04a9afe6ae617d3ed7516b092d773bc7d44ac7",
+    "version": "19.56994.1",
+    "url": "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_19.56994.1_arm64.deb",
+    "sha256": "1d48503d285e4327775e5caf5b402f8f0fa7137ecf260ba12174ad8628b86427",
     "cli": {
-      "version": "2.1.354",
-      "url": "https://downloads.claude.ai/claude-code-releases/rc/953b9dcc1f3e9f855ae1ace54305cac95e733823/2.1.354/linux-arm64/claude.zst",
-      "sha256": "c7b5fbd26effa3ae3de5dfd302e590cba4e4fc334869b5010550899d2440512c"
+      "version": "2.1.355",
+      "url": "https://downloads.claude.ai/claude-code-releases/2.1.355/linux-arm64/claude.zst",
+      "sha256": "95a32606169178802aeb6196df14ba3b79dab9ce77c7d10e7ca36f8dbe2ee869"
     }
   }
 }
