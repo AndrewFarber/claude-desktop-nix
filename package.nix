@@ -213,6 +213,9 @@ stdenv.mkDerivation {
     libGL
     libpulseaudio
     libayatana-appindicator
+    # Electron safeStorage backend; without it the app reports no system keyring
+    # and keeps the sign-in and secrets in plaintext.
+    libsecret
     (lib.getLib systemd)
     vulkan-loader
     wayland
